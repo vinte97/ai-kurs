@@ -146,9 +146,9 @@
     "src/slides/day-1/ShowSlides.tsx": "ef106b12a421cc4d23b6f009867156df87ee9e0ec2f58af90be483305f7dad6c",
     "src/slides/day-1/LessonSlides.tsx": "af0063a856cbc9b2adccdcd88b51cd79e71a9278e4dfa49332eb03f7032b9955",
     "src/slides/day-1/FinalPractices.tsx": "d092d98dee7adf1b8f82dd67f3fa237be9ead9843ef72b6ba9e5e2ee111452df",
-    "src/slides/day-1/ModelCatalogSlide.tsx": "98a8799670c1a09dcc7ca29eae4bcb808f8e7cd14574af05d1173ae1339bac19",
-    "src/content/modelCatalog.ts": "e35f8f32651fbc6f60f0981a4d6d2743bb1bc95b3177212b3bbb745eb990598a",
-    "src/content/instructor.ts": "87bbd9be9c07bef6a094cccbfdfb6183be047301bef86700349cbe09ec823478",
+    "src/slides/day-1/ModelCatalogSlide.tsx": "7d05f840d35ee09d0858fbd462bb45e0754e73c678907c75a567c20cb468f5f8",
+    "src/content/modelCatalog.ts": "9c5c192240b5f8002f82edf76e22c47d914446bcd93cbe61121e16e3fc6ce7e1",
+    "src/content/instructor.ts": "b53f4ca42a6f6d4840c261359e257e9fe6982c3842120f783336d96508710b7d",
     "src/components/presentation/SlideCanvas.tsx": "a8a8fd987b3266541cae1989d38cbb87cb5c43073224fe2673cefac881978c8a"
   },
   "copiedFiles": {
