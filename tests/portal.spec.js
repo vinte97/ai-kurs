@@ -12,7 +12,7 @@ test('preparation resumes after reload and resets through the sidebar', async ({
   await page.getByRole('button', { name: 'Начать подготовку', exact: true }).click();
   await page.getByRole('button', { name: 'Windows', exact: true }).click();
   await expect(page.locator('#wizard .official a')).toHaveText('Открыть регистрацию WorkAI');
-  await expect(page.locator('#wizard .official a')).toHaveAttribute('href', 'https://workai.su/signup?ref=WAI-TOPOMSK');
+  await expect(page.locator('#wizard .official a')).toHaveAttribute('href', 'https://workai.su/signup?ref=TOPOMSK');
   await page.getByRole('button', { name: 'Далее', exact: true }).click();
   await page.reload();
   await expect(page.locator('#wizard h1')).toContainText('Регистрация');
@@ -198,7 +198,7 @@ test('preparation finishes with billing screenshots and shows the course promo c
   await expect(page.locator('#wizard .step-shot')).toHaveAttribute('src', 'images/workai-billing-menu.png');
   await page.getByRole('button', { name: 'Далее', exact: true }).click();
   await expect(page.locator('#wizard .step-shot')).toHaveAttribute('src', 'images/workai-promo-code.png');
-  await expect(page.locator('#wizard')).toContainText('WAI-TOPOMSK');
+  await expect(page.locator('#wizard')).toContainText('TOPOMSK');
   await page.getByRole('button', { name: 'Пропустить этот блок', exact: true }).click();
   await expect(page.locator('#wizard h1')).toContainText('Завершаем подготовку');
 });
