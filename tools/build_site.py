@@ -495,6 +495,7 @@ def write_workbook(course, number):
     texts = ["ДЕНЬ %d. ПОРУЧЕНИЯ ПО ПРАКТИКАМ И ЭТАПАМ" % number]
     if number == 3:
         workbook.append("Работы этого дня: Результаты/День_3. Пароль и Authorization храните в персональных настройках. Неотработанные MCP-вызовы и демонстрационные примеры отмечайте явно.")
+        workbook.append("Три источника дня: файлы в папке, база знаний, операционные записи (ERP, склад и финансы). Один источник ещё не вывод. Личная заметка не становится общей сама.")
     for key in day["exerciseIds"]:
         exercise = course["exercises"][key]
         workbook.extend(["## " + exercise["title"], exercise["goal"], "Вся практика: до %s минут, включая проверку." % exercise["minutes"], "### Входные материалы", "\n".join("- " + name for name in exercise["needs"])])
