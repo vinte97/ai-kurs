@@ -11,7 +11,7 @@ test('preparation resumes after reload and resets through the sidebar', async ({
   await page.goto('/prepare.html');
   await page.getByRole('button', { name: 'Начать подготовку', exact: true }).click();
   await page.getByRole('button', { name: 'Windows', exact: true }).click();
-  await expect(page.locator('#wizard .official a')).toHaveText('Открыть регистрацию WorkAI');
+  await expect(page.locator('#wizard .official a')).toHaveText('Скачать WorkAi');
   await expect(page.locator('#wizard .official a')).toHaveAttribute('href', 'https://workai.su/signup?ref=TOPOMSK');
   await page.getByRole('button', { name: 'Далее', exact: true }).click();
   await page.reload();
