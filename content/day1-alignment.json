@@ -139,7 +139,7 @@
     }
   ],
   "sourceHashes": {
-    "src/content/slides.ts": "0fb689bd487bdefa4e313ea4ff36b10e63f9b6fbfdb42dd13394d755a58e04c5",
+    "src/content/slides.ts": "17d6145a9227b5344c78eed98bc136168aa0cc8495017ceae32c3a0f193f8548",
     "src/content/rkfop.ts": "3155e38513f6076ee518a867fb7cf56e3f3276b1246afb7c5d2eb561ac2c5bff",
     "src/content/prompts.ts": "990d0bb2c8ba13f44f1969104ee4c19d6710240d20bad5af4c7393dd74fe6e67",
     "src/content/day1.ts": "73167ac9dbf17784c9958fef06cc16db7de9ff9dcff44c392d805a4128246775",
