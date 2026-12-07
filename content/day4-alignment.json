@@ -1,8 +1,8 @@
 {
   "sources": {
-    "src/content/day4.ts": "471d73c669c3b50598934867aa2e61b1ac0c27491e937945541db58c5cae7e57",
+    "src/content/day4.ts": "02540fcd755c8eabe791b62986a39c16b8854278d29d58a888a63a0e79105916",
     "src/content/plan.ts": "252e66f5d6a4dcbbe930102bd55a9b6b870b165fea5297f9ac3fa16ea789b73f",
-    "public/materials/Тетрадь-дня-4.md": "a9ff0d72e8c34735fb212f473c200e79dee26d3155fb1bc87fa92aa237cce9e7",
+    "public/materials/Тетрадь-дня-4.md": "075f8bc5b70740d00489dadd2d46f3cde9c9441a250a9cdfac2eee0a5c96b804",
     "public/materials/Промпты-дня-4.txt": "c82e3794a7102149793e76cbfbc58312688f361198b2b191e9b604f3772ac59c",
     "public/materials/Поручение-Конструктор.txt": "7f4365424600551aadff305e234d174fe6aafea85aafbff12f0b409c69435bd7",
     "public/materials/Учебный-кейс.txt": "b88d99c2ea09145a7862e6614eafa26e8b68d9dd6b854dfb5b859bcda40bb8e2",
