@@ -692,6 +692,7 @@
     var instructions = el("ol", "exercise-instructions");
     (item.steps || []).forEach(function (text) { instructions.appendChild(el("li", "", text)); });
     screen.appendChild(instructions);
+    (item.links || []).forEach(function (item) { var link = el("a", "reference-link", item.label); link.href = item.url; screen.appendChild(link); });
     if (item.compose) {
       var draft = el("textarea");
       draft.id = "own-prompt";

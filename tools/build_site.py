@@ -79,7 +79,7 @@ def shell(course, title, current, body, phase):
         current_attr = ' aria-current="page"' if href == current else ""
         if day_number:
             if day_number == 4:
-                label += " · " + course["days"][day_number - 1]["menu"]
+                label = "День 4"
             shown = open_day(phase, day_number)
             if shown:
                 links.append('<a data-day="%d" href="%s"%s>%s<span>%s</span></a>' % (day_number, href, current_attr, mark, esc(label)))
@@ -209,6 +209,7 @@ def exercise_block(course, exercise_id, next_step):
         item = course["materials"][key]
         files.append('<a class="btn secondary" href="%s" download>Скачать</a> <a class="btn secondary" href="%s">Открыть</a>' % (esc(item["file"]), esc(item["file"])))
     file_html = "<p>%s</p>" % " ".join(files) if files else "<p>Отдельный файл для этого задания не нужен.</p>"
+    file_html += "".join('<p><a href="%s">%s</a></p>' % (esc(item["url"]), esc(item["label"])) for item in exercise.get("links", []))
     prompt_html = prompt_card(course, prompt)
     if exercise.get("exampleHidden"):
         prompt_html = '<details><summary>Показать готовый пример запроса</summary>%s</details>' % prompt_html

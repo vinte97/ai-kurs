@@ -11,22 +11,22 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT.parent / "presentation-review-4/source"
+SOURCE = Path(json.loads((ROOT / "content/day4-alignment.json").read_text())["source_path"])
 course = json.loads((ROOT / "content/course.json").read_text())
 alignment = json.loads((ROOT / "content/day4-alignment.json").read_text())
 day = course["days"][3]
 ids = day["exerciseIds"]
 assert ids == list(alignment["practice_map"].values())
 exercises = [course["exercises"][key] for key in ids]
-assert [e["minutes"] for e in exercises] == [15, 12, 15, 10, 15, 15, 15]
+assert [e["minutes"] for e in exercises] == alignment["minutes"]
 prompts = {p["id"]: p["promptText"] for p in course["prompts"] if p["day"] == 4}
 materials = {key: course["materials"][key]["file"] for key in day["materials"]}
 source_files = {Path(path).name: ROOT / "content" / path for path in materials.values()}
 blocks = re.split(r"\n-{20,}\n", source_files["Промпты-дня-4.txt"].read_text().strip())
 expected = [block.strip().split("\n\n", 1)[1] for block in blocks]
-assert len(expected) == alignment["prompt_count"] == len(prompts) == 15
+assert len(expected) == alignment["prompt_count"] == len(prompts) == 18
 assert [prompts[pid] for e in exercises for pid in [e["promptId"], *e["extraPromptIds"]]] == expected
-assert expected[2] == source_files["Поручение-Конструктор.txt"].read_text().strip()
+assert expected[12] == source_files["Поручение-Конструктор.txt"].read_text().strip()
 
 if SOURCE.is_dir():
     for path, digest in alignment["sources"].items():
@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
         page = (out / "day4.html").read_text()
         visible = phase == "day-4"
         assert ('id="lesson-app"' in page) == visible
-        assert ('"d4-prompt-1"' in (out / "js/prompts.js").read_text()) == visible
+        assert ('"d4-rules-1"' in (out / "js/prompts.js").read_text()) == visible
         for key in ids:
             assert (f'id="task-{key}"' in page) == visible
         for path in materials.values():
@@ -66,4 +66,4 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert (out / path).read_bytes() == (ROOT / "content" / path).read_bytes()
                 assert (ROOT / path).read_bytes() == (out / path).read_bytes()
 
-print("ok: Day 4 order, timing, 15 exact prompts, material copies, ZIP and five release phases")
+print("ok: Day 4 order, timing, 18 exact prompts, material copies, ZIP and five release phases")
