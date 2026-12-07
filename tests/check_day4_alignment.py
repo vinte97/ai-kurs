@@ -24,7 +24,7 @@ materials = {key: course["materials"][key]["file"] for key in day["materials"]}
 source_files = {Path(path).name: ROOT / "content" / path for path in materials.values()}
 blocks = re.split(r"\n-{20,}\n", source_files["Промпты-дня-4.txt"].read_text().strip())
 expected = [block.strip().split("\n\n", 1)[1] for block in blocks]
-assert len(expected) == alignment["prompt_count"] == len(prompts) == 18
+assert len(expected) == alignment["prompt_count"] == len(prompts) == 17
 assert [prompts[pid] for e in exercises for pid in [e["promptId"], *e["extraPromptIds"]]] == expected
 assert expected[12] == source_files["Поручение-Конструктор.txt"].read_text().strip()
 
@@ -66,4 +66,4 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert (out / path).read_bytes() == (ROOT / "content" / path).read_bytes()
                 assert (ROOT / path).read_bytes() == (out / path).read_bytes()
 
-print("ok: Day 4 order, timing, 18 exact prompts, material copies, ZIP and five release phases")
+print("ok: Day 4 order, timing, 17 exact prompts, material copies, ZIP and five release phases")

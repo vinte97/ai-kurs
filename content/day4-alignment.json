@@ -1,12 +1,14 @@
 {
   "sources": {
-    "src/content/day4.ts": "636c4458bc74d786f17d94c5cf4dce8995b5f55935c18c17a25763054aabdca7",
-    "src/content/plan.ts": "ee61601a3de9cbc445b8558df080c1d5c7be997efede2e67737c9497dd55ca5f",
-    "public/materials/Поручение-Конструктор.txt": "4bc905fc0bda11e6b30ec63f9b5a551d266277f25c49e32aae7146596238e38e",
-    "public/materials/Где-искать-скиллы.md": "b608f63ff79d4cd3e7e65ee4eb3c95ad4a9daffb2d5ce49308ceb0b6e5a06677",
-    "public/materials/Тетрадь-дня-4.md": "b027710714afa5a41f8227ec8efee4471a7b7109dbd54c731bde550b3a246102",
+    "src/content/day4.ts": "471d73c669c3b50598934867aa2e61b1ac0c27491e937945541db58c5cae7e57",
+    "src/content/plan.ts": "252e66f5d6a4dcbbe930102bd55a9b6b870b165fea5297f9ac3fa16ea789b73f",
+    "public/materials/Тетрадь-дня-4.md": "a9ff0d72e8c34735fb212f473c200e79dee26d3155fb1bc87fa92aa237cce9e7",
+    "public/materials/Промпты-дня-4.txt": "c82e3794a7102149793e76cbfbc58312688f361198b2b191e9b604f3772ac59c",
+    "public/materials/Поручение-Конструктор.txt": "7f4365424600551aadff305e234d174fe6aafea85aafbff12f0b409c69435bd7",
     "public/materials/Учебный-кейс.txt": "b88d99c2ea09145a7862e6614eafa26e8b68d9dd6b854dfb5b859bcda40bb8e2",
-    "public/materials/Промпты-дня-4.txt": "bbc07417b1615fc0da08f0dcacd2e3254f3792f46aef31cf1ede5acda76c727e"
+    "public/materials/Где-искать-скиллы.md": "96ddef3a7fe1cd8b3a31e205864fb820e5c541d7328e93c751c602c59acdcc62",
+    "public/materials/Шаблон-поставок.xlsx": "375e1302bf66bf9d64b369dbd11acb3789ed6332f6300841326debbc4b1386ea",
+    "public/materials/Поставки-для-практики.txt": "f8390ef8020dfa9cdec06bd378efe81f2d9715faf5b54249b953e074642a709c"
   },
   "practice_map": {
     "lesson4_4": "d4-rules",
@@ -15,19 +17,17 @@
     "lesson4_12": "d4-profiles",
     "lesson4_13": "d4-tools",
     "lesson4_16": "d4-factory",
-    "lesson4_18": "d4-orchestrator",
-    "lesson4_20": "d4-tests"
+    "lesson4_18": "d4-orchestrator"
   },
-  "prompt_count": 18,
+  "prompt_count": 17,
   "minutes": [
-    15,
+    25,
     12,
     10,
     15,
     15,
-    20,
-    20,
-    15
+    30,
+    25
   ],
   "source_path": "/Users/yt/Desktop/WORK/Course/presentation-review-4/source",
   "release": "2026-12-07"

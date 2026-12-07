@@ -320,7 +320,7 @@
         window.open(file.file, "_blank", "noopener");
       });
     });
-    if (!file.file.endsWith(".zip")) actions.appendChild(view);
+    if (!/\.(zip|xlsx)$/i.test(file.file)) actions.appendChild(view);
     box.appendChild(actions);
     var preview = el("pre", "file-preview prompt-text");
     preview.hidden = true;
