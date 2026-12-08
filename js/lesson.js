@@ -630,6 +630,11 @@
       block.id = "learn-" + section.id;
       block.appendChild(el("h2", "", section.title));
       section.paragraphs.forEach(function (text) { block.appendChild(el("p", "", text)); });
+      (section.images || []).forEach(function (item) {
+        var figure = el("figure", "day-image " + item.kind);
+        var image = el("img"); image.src = item.src; image.alt = item.alt; image.loading = "lazy";
+        figure.appendChild(image); figure.appendChild(el("figcaption", "", item.alt)); block.appendChild(figure);
+      });
       if (section.points.length) {
         var list = el("ul");
         section.points.forEach(function (text) { list.appendChild(el("li", "", text)); });
@@ -665,12 +670,97 @@
     var screen = el("article", "lesson-screen");
     screen.appendChild(el("h1", "", bucket.place === "materials" ? "Материалы дня " + day.number : "Запросы и шаблоны дня " + day.number));
     if (bucket.place === "materials") day.materials.forEach(function (key) { screen.appendChild(fileBlock(window.COURSE.materials[key])); });
+    else if (day.promptCatalog) screen.appendChild(promptCatalog());
     else {
       var ids = [];
       day.exerciseIds.forEach(function (key) { var item = exercise(key); ids.push(item.promptId); (item.extraPromptIds || []).forEach(function (id) { ids.push(id); }); });
       window.COURSE.prompts.filter(function (p) { return ids.indexOf(p.id) >= 0; }).forEach(function (prompt) { screen.appendChild(copySheet(prompt.promptText, prompt.title, prompt.description, prompt.manual ? "Скопировать текст" : "Скопировать запрос", prompt.promptParts)); });
     }
     app.appendChild(screen);
+  }
+
+  function responseField(id, label) {
+    var wrap = el("label", "field", label);
+    var input = el("textarea");
+    input.rows = 5;
+    input.value = (bucket.fields[id] || {})[label] || "";
+    input.addEventListener("input", function () {
+      bucket.fields[id] = bucket.fields[id] || {};
+      bucket.fields[id][label] = input.value;
+      save();
+    });
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function exerciseTabs(item, id) {
+    var box = el("div", "exercise-tabs");
+    var tabs = el("div", "exercise-tablist");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", item.title);
+    var entries = item.tabs || item.audienceExamples;
+    var selected = Number((bucket.fields[id] || {}).activeTab || 0);
+    if (selected >= entries.length) selected = 0;
+    var buttons = [], panels = [];
+    function choose(index) {
+      selected = index;
+      buttons.forEach(function (tab, i) {
+        tab.setAttribute("aria-selected", String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      bucket.fields[id] = bucket.fields[id] || {};
+      bucket.fields[id].activeTab = index;
+      save();
+    }
+    entries.forEach(function (entry, index) {
+      var tab = button("btn secondary", entry.title, function () { choose(index); });
+      tab.id = id + "-tab-" + index;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(index === selected));
+      tab.tabIndex = index === selected ? 0 : -1;
+      tab.addEventListener("keydown", function (event) {
+        var next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % entries.length;
+        else if (event.key === "ArrowLeft") next = (index + entries.length - 1) % entries.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = entries.length - 1;
+        else return;
+        event.preventDefault();
+        buttons[next].focus();
+        choose(next);
+      });
+      var panel = el("section", "exercise-tabpanel");
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.hidden = index !== selected;
+      panel.appendChild(el("p", "", entry.text));
+      if (entry.field) panel.appendChild(responseField(id, entry.field));
+      buttons.push(tab); panels.push(panel); tabs.appendChild(tab);
+    });
+    box.appendChild(tabs);
+    panels.forEach(function (panel) { box.appendChild(panel); });
+    return box;
+  }
+
+  function promptCatalog() {
+    var box = el("div", "prompt-catalog");
+    day.promptCatalog.forEach(function (group) {
+      var card = el("article", "file-card catalog-card");
+      card.appendChild(el("h2", "", group.title));
+      var content = card;
+      if (group.hidden) {
+        content = el("details");
+        content.appendChild(el("summary", "", "Показать справочные примеры после своей попытки"));
+        card.appendChild(content);
+      }
+      group.promptIds.forEach(function (id) {
+        var prompt = window.COURSE.prompts.filter(function (p) { return p.id === id; })[0];
+        content.appendChild(copySheet(prompt.promptText, prompt.title, prompt.description));
+      });
+      box.appendChild(card);
+    });
+    return box;
   }
 
   function renderExercise() {
@@ -692,13 +782,34 @@
     var instructions = el("ol", "exercise-instructions");
     (item.steps || []).forEach(function (text) { instructions.appendChild(el("li", "", text)); });
     screen.appendChild(instructions);
+    if (item.showFramework) {
+      var framework = el("dl", "prompt-structure");
+      (day.framework || []).forEach(function (part) { framework.appendChild(el("dt", "", part.label)); framework.appendChild(el("dd", "", part.text)); });
+      screen.appendChild(framework);
+    }
+    if (item.inputFacts) {
+      screen.appendChild(el("h2", "", "Вводные"));
+      var facts = el("ul");
+      item.inputFacts.forEach(function (line) { facts.appendChild(el("li", "", line)); });
+      screen.appendChild(facts);
+    }
+    if (item.tabs || item.audienceExamples) screen.appendChild(exerciseTabs(item, id));
+    if (item.homeworkTemplate) {
+      screen.appendChild(copySheet(day.homeworkStructure, "Структура файла домашней работы", "Только пять секций для ваших запросов.", "Скопировать структуру файла"));
+      var template = el("a", "btn secondary", "Скачать шаблон TXT");
+      template.href = window.COURSE.materials[item.homeworkTemplate].file;
+      template.setAttribute("download", "");
+      screen.appendChild(template);
+    }
+    (item.fieldNames || []).forEach(function (label) { screen.appendChild(responseField(id, label)); });
+    if (day.number === 1 && (item.compose || item.fieldNames || item.tabs)) screen.appendChild(el("p", "manual", "Записи сохраняются только в этом браузере на этом компьютере. Сайт никому их не отправляет."));
     (item.links || []).forEach(function (item) { var link = el("a", "reference-link", item.label); link.href = item.url; screen.appendChild(link); });
     if (item.compose) {
       var draft = el("textarea");
       draft.id = "own-prompt";
       draft.rows = 8;
       draft.value = (bucket.fields[id] || {}).draft || "";
-      draft.addEventListener("input", function () { bucket.fields[id] = { draft: draft.value }; save(); });
+      draft.addEventListener("input", function () { bucket.fields[id] = bucket.fields[id] || {}; bucket.fields[id].draft = draft.value; save(); });
       var draftLabel = el("label", "field", "Ваш запрос по РКФОП");
       draftLabel.htmlFor = draft.id;
       draftLabel.appendChild(draft);
@@ -711,6 +822,11 @@
       }));
       screen.appendChild(draftStatus);
     }
+    if (!item.noPrompt) {
+    var promptHost = screen;
+    if (item.exampleHidden && item.hideAllExamples) {
+      promptHost = el("details"); promptHost.appendChild(el("summary", "", "Показать готовый пример запроса")); screen.appendChild(promptHost);
+    }
     var sheet = promptSheet(prompt.promptText, item.promptHeading || "Запрос для WorkAI", prompt.description, "", prompt.promptParts);
     var status = el("p", "copy-status");
     status.setAttribute("role", "status");
@@ -718,8 +834,8 @@
       writeText(prompt.promptText, function () { status.textContent = "Запрос скопирован."; }, function () { showPrompt(sheet); status.textContent = "Не удалось скопировать. Выделите текст выше и нажмите Ctrl+C или ⌘C."; });
     }));
     sheet.appendChild(status);
-    if (item.exampleHidden) { var example = el("details"); example.appendChild(el("summary", "", "Показать готовый пример запроса")); example.appendChild(sheet); screen.appendChild(example); }
-    else screen.appendChild(sheet);
+    if (item.exampleHidden && !item.hideAllExamples) { var example = el("details"); example.appendChild(el("summary", "", "Показать готовый пример запроса")); example.appendChild(sheet); screen.appendChild(example); }
+    else promptHost.appendChild(sheet);
     if (item.staged) {
       sheet.querySelector("h3").textContent = prompt.title;
       screen.appendChild(el("p", "", "Результат этапа: " + prompt.expectedResult));
@@ -731,7 +847,7 @@
         if (day.number === 4 && prompt.requiredMaterials[0] === key) return;
         screen.appendChild(fileBlock(window.COURSE.materials[key]));
       });
-      screen.appendChild(copySheet(extra.promptText, extra.title, extra.description));
+      promptHost.appendChild(copySheet(extra.promptText, extra.title, extra.description));
       if (item.staged) {
         screen.appendChild(el("p", "", "Результат этапа: " + extra.expectedResult));
         screen.appendChild(checklist(extra.acceptanceCriteria, id + ":" + extra.id + ":result", "Проверьте перед следующим запросом."));
@@ -742,6 +858,7 @@
       screen.appendChild(el("h2", "", "Проверьте результат"));
       screen.appendChild(el("p", "", prompt.expectedResult));
       screen.appendChild(checklist(prompt.acceptanceCriteria, id + ":" + prompt.id + ":result", "Сверьте результат с критериями. Отметки сохраняются на этом устройстве."));
+    }
     }
     var help = el("details", "exercise-help");
     help.appendChild(el("summary", "", "Подсказка"));

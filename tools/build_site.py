@@ -210,15 +210,22 @@ def exercise_block(course, exercise_id, next_step):
         files.append('<a class="btn secondary" href="%s" download>Скачать</a> <a class="btn secondary" href="%s">Открыть</a>' % (esc(item["file"]), esc(item["file"])))
     file_html = "<p>%s</p>" % " ".join(files) if files else "<p>Отдельный файл для этого задания не нужен.</p>"
     file_html += "".join('<p><a href="%s">%s</a></p>' % (esc(item["url"]), esc(item["label"])) for item in exercise.get("links", []))
-    prompt_html = prompt_card(course, prompt)
-    if exercise.get("exampleHidden"):
+    if exercise.get("inputFacts"):
+        file_html += "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(line) for line in exercise.get("inputFacts", []))
+    if exercise.get("homeworkTemplate"):
+        item = course["materials"][exercise["homeworkTemplate"]]
+        file_html += '<p><a href="%s" download>Скачать шаблон TXT</a></p>' % esc(item["file"])
+    prompt_html = "" if exercise.get("noPrompt") else prompt_card(course, prompt)
+    if exercise.get("exampleHidden") and not exercise.get("hideAllExamples"):
         prompt_html = '<details><summary>Показать готовый пример запроса</summary>%s</details>' % prompt_html
-    for pid in exercise.get("extraPromptIds", []):
+    for pid in ([] if exercise.get("noPrompt") else exercise.get("extraPromptIds", [])):
         extra = next(item for item in course["prompts"] if item["id"] == pid)
         for key in extra["requiredMaterials"]:
             material = course["materials"][key]
             prompt_html += '<p><a href="%s" download>Скачать: %s</a></p>' % (esc(material["file"]), esc(material["title"]))
         prompt_html += prompt_card(course, extra)
+    if exercise.get("exampleHidden") and exercise.get("hideAllExamples"):
+        prompt_html = '<details><summary>Показать справочные примеры после своей попытки</summary>%s</details>' % prompt_html
     timing = '<p class="note">Около %d минут</p>' % exercise["minutes"] if exercise["minutes"] else ""
     return """
 <article class="exercise" id="task-%s">
@@ -244,7 +251,7 @@ def exercise_block(course, exercise_id, next_step):
         needs,
         file_html,
         steps,
-        prompt_html.strip(),
+        prompt_html.strip() if prompt_html else "<!-- Instruction only -->",
         esc(exercise_id),
         esc(next_step[0]),
         esc(next_step[1]),
@@ -255,6 +262,7 @@ def reference_sections(day):
     blocks = []
     for section in day.get("sections", []):
         body = "".join("<p>%s</p>" % esc(text) for text in section["paragraphs"])
+        body += "".join('<figure class="day-image %s"><img src="%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (esc(item["kind"]), esc(item["src"]), esc(item["alt"]), esc(item["alt"])) for item in section.get("images", []))
         if section["points"]:
             body += "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(text) for text in section["points"])
         if section.get("table"):
@@ -307,6 +315,11 @@ def day_page(course, phase, day):
         exercises.append(exercise_block(course, key, nxt))
     prompt_links = []
     for key in ids:
+        if course["exercises"][key].get("homeworkTemplate"):
+            prompt_links.append('<li><a href="#task-%s">%s</a></li>' % (esc(key), esc(course["exercises"][key]["title"])))
+            continue
+        if course["exercises"][key].get("noPrompt"):
+            continue
         prompt_id = course["exercises"][key]["promptId"]
         prompt = next(item for item in course["prompts"] if item["id"] == prompt_id)
         prompt_links.append('<li><a href="#prompt-%s">%s</a></li>' % (esc(prompt_id), esc(prompt["title"])))
@@ -394,10 +407,20 @@ def extra(course, phase):
     prompts = [item for item in course["prompts"] if open_day(phase, item["day"])]
     groups = []
     for number in (1, 2, 3, 4):
-        chunk = [item for item in prompts if item["day"] == number]
+        chunk = [item for item in prompts if item["day"] == number and not item.get("instructionOnly")]
         if not chunk:
             continue
-        groups.append('<div data-day="%d"><h3>День %d</h3>%s</div>' % (number, number, "".join(prompt_card(course, item) for item in chunk)))
+        if number == 1 and course["days"][0].get("promptCatalog"):
+            by_id = {p["id"]: p for p in chunk}
+            cards = []
+            for group in course["days"][0]["promptCatalog"]:
+                content = "".join(prompt_card(course, by_id[pid]) for pid in group["promptIds"])
+                if group["hidden"]:
+                    content = '<details><summary>Показать справочные примеры после своей попытки</summary>%s</details>' % content
+                cards.append('<article class="catalog-card"><h4>%s</h4>%s</article>' % (esc(group["title"]), content))
+            groups.append('<div data-day="1"><h3>День 1</h3>%s</div>' % "".join(cards))
+        else:
+            groups.append('<div data-day="%d"><h3>День %d</h3>%s</div>' % (number, number, "".join(prompt_card(course, item) for item in chunk)))
     library = "".join(groups) or "<p>Готовые запросы откроются вместе с занятием.</p>"
     filters = ""
     if prompts:

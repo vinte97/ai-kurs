@@ -37,7 +37,7 @@ test('task is complete on one page and next is independent of clipboard', async 
   await expect(page).toHaveURL(/#task-refine$/);
   await page.reload();
   await expect(app.getByRole('heading', { level: 1 })).toHaveText('Практика 1. Новый порядок совещания');
-  await app.getByRole('button', { name: 'Задание 2: Пример. Соберём запрос вместе', exact: true }).click();
+  await app.getByRole('button', { name: 'Задание 2: ' + course.exercises.letter.title, exact: true }).click();
   await expect(page).toHaveURL(/#task-letter$/);
   await expect(app.locator('.task-tab[aria-current="step"]')).toContainText('✓');
 });
@@ -50,7 +50,7 @@ test('copy failure leaves next available and explains manual copy', async ({ pag
   await page.goto('/day1.html#task-letter');
   const app = page.locator('#lesson-app');
   await app.getByRole('button', { name: 'Скопировать запрос', exact: true }).click();
-  await expect(app.getByRole('status')).toContainText('скопируйте вручную');
+  await expect(app.getByRole('status')).toContainText('Ctrl+C');
   await expect(app.getByRole('button', { name: 'Завершить и продолжить', exact: true })).toBeEnabled();
 });
 
@@ -256,4 +256,38 @@ test('day 2 follows the current expense-report route', async ({ page }) => {
   await expect(page.locator('#lesson-app h1')).toHaveText('Практика 4. Три слайда для доклада');
   await expect(page.locator('#lesson-app')).toContainText('Результаты/08_Анализ_расходов.xlsx');
   await expect(page.locator('#lesson-app')).toContainText('Результаты/09_Выводы_по_расходам.md');
+});
+
+
+test('day 1 catalog contains eight cards and fifteen copy texts', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/day1.html#prompts');
+  const cards = page.locator('#lesson-app .catalog-card');
+  await expect(cards).toHaveCount(8);
+  for (let i = 0; i < course.days[0].promptCatalog.length; i++) {
+    const group = course.days[0].promptCatalog[i];
+    const card = cards.nth(i);
+    if (group.hidden) await card.locator('summary').first().click();
+    const copies = card.getByRole('button', { name: 'Скопировать запрос', exact: true });
+    await expect(copies).toHaveCount(group.promptIds.length);
+    for (let n = 0; n < group.promptIds.length; n++) {
+      await copies.nth(n).click();
+      const expected = course.prompts.find(p => p.id === group.promptIds[n]).promptText;
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
+    }
+  }
+});
+
+test('day 1 optional practice tabs restore notes and support keyboard selection', async ({ page }) => {
+  for (const id of ['d1-critique', 'd1-interview']) {
+    await page.goto('/day1.html#task-' + id);
+    const tabs = page.getByRole('tab');
+    await expect(tabs).toHaveCount(4);
+    await tabs.first().press('ArrowRight');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    const note = page.getByRole('tabpanel').filter({ visible: true }).getByRole('textbox');
+    await note.fill('Моя учебная запись');
+    await page.reload();
+    await expect(note).toHaveValue('Моя учебная запись');
+  }
 });

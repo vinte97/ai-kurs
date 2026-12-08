@@ -1,163 +1,290 @@
 {
-  "date": "2026-11-04",
-  "source": "presentation-review/source",
+  "date": "2026-12-08",
+  "archive": "day1-presentation-updated (1).zip",
+  "archiveBytes": 2472247,
+  "archiveSha256": "04acd59156832f69bd8c86319387d33e336d3b59363e4efd511af954e1247050",
+  "source": "/tmp/day1-presentation-dec8/day1-final/source",
   "slides": [
     {
       "id": "cover",
       "title": "ИИ для руководителей",
+      "minutes": 3,
       "url": "day1.html#learn-start"
     },
     {
       "id": "cluster",
       "title": "Составители курса",
+      "minutes": 3,
       "url": "day1.html#learn-start"
     },
     {
       "id": "teacher",
       "title": "Преподаватель",
+      "minutes": 3,
       "url": "day1.html#learn-start"
     },
     {
       "id": "route",
       "title": "Четыре дня – четыре результата",
+      "minutes": 5,
       "url": "day1.html#learn-start"
     },
     {
       "id": "worth",
       "title": "Сколько времени уходит на:",
-      "url": "day1.html#learn-start"
+      "minutes": 4,
+      "url": "day1.html#learn-tools"
     },
     {
       "id": "pick",
       "title": "Рейтинг использования ИИ-сервисов в офисной среде",
+      "minutes": 5,
       "url": "day1.html#learn-tools"
     },
     {
       "id": "devices",
       "title": "Два маршрута работы с ИИ",
+      "minutes": 4,
       "url": "day1.html#learn-tools"
     },
     {
       "id": "law",
       "title": "Персональные данные — это ответственность",
+      "minutes": 8,
       "url": "day1.html#learn-law"
     },
     {
       "id": "flow",
       "title": "Куда уходят данные из ChatGPT?",
+      "minutes": 2,
       "url": "day1.html#learn-data"
     },
     {
       "id": "mask",
       "title": "Как работает маскирование",
+      "minutes": 8,
+      "url": "day1.html#learn-mask"
+    },
+    {
+      "id": "poll-intro",
+      "title": "Опрос: «Что можно доверить ИИ»",
+      "minutes": 0,
       "url": "day1.html#learn-mask"
     },
     {
       "id": "sort",
       "title": "Опрос: что можно доверить ИИ",
+      "minutes": 9,
       "url": "day1.html#learn-mask"
     },
     {
       "id": "kit",
       "title": "Наши инструменты",
+      "minutes": 3,
       "url": "day1.html#learn-workspace"
     },
     {
       "id": "setup",
-      "title": "Подготовим рабочее место",
+      "title": "Открываем WorkAI",
+      "minutes": 17,
       "url": "day1.html#learn-workspace"
     },
     {
       "id": "launch",
       "title": "Первый запуск",
+      "minutes": 17,
       "url": "day1.html#learn-workspace"
     },
     {
       "id": "break",
       "title": "Перерыв",
+      "minutes": 15,
       "url": "day1.html#learn-workspace"
     },
     {
       "id": "catalog",
       "title": "Модели WorkAI: цена и задача",
+      "minutes": 8,
       "url": "day1.html#learn-models"
     },
     {
       "id": "gap",
       "title": "Почему ИИ не понимает нас с первого раза?",
+      "minutes": 5,
       "url": "day1.html#learn-rkfop"
     },
     {
       "id": "analogy",
       "title": "Хорошее поручение",
+      "minutes": 4,
       "url": "day1.html#learn-rkfop"
     },
     {
       "id": "elements",
       "title": "Метод РКФОП",
+      "minutes": 8,
       "url": "day1.html#learn-rkfop"
     },
     {
       "id": "builder",
       "title": "Соберём запрос вместе",
+      "minutes": 8,
+      "url": "day1.html#learn-rkfop"
+    },
+    {
+      "id": "practice-intro",
+      "title": "Практическая часть",
+      "minutes": 0,
       "url": "day1.html#learn-rkfop"
     },
     {
       "id": "task",
       "title": "Практика 1",
+      "minutes": 10,
       "url": "day1.html#learn-rkfop"
     },
     {
       "id": "models",
       "title": "Практика 2",
+      "minutes": 10,
       "url": "day1.html#learn-workday"
     },
     {
       "id": "practice3",
       "title": "Практика 3 · объясни так, чтобы меня поняли",
+      "minutes": 20,
       "url": "day1.html#learn-audiences"
     },
     {
       "id": "practice4",
       "title": "Практика 4 · преврати хаос в понятный план",
+      "minutes": 25,
       "url": "day1.html#learn-trip"
+    },
+    {
+      "id": "practice5",
+      "title": "Практика 5* · Найди дыру в собственном решении",
+      "minutes": 0,
+      "url": "day1.html#learn-advanced"
+    },
+    {
+      "id": "practice6",
+      "title": "Практика 6* · Разберись, прежде чем советовать",
+      "minutes": 0,
+      "url": "day1.html#learn-advanced"
     },
     {
       "id": "reflection",
       "title": "Что забираете с собой?",
+      "minutes": 5,
       "url": "day1.html#learn-finish"
     },
     {
       "id": "homework",
       "title": "«Домашнее задание» · пять запросов — один результат",
+      "minutes": 5,
       "url": "day1.html#learn-finish"
     },
     {
       "id": "close",
       "title": "Спасибо за внимание! Завтра — день 2",
+      "minutes": 4,
       "url": "day1.html#learn-finish"
     }
   ],
+  "mandatoryMinutes": 218,
+  "catalog": [
+    {
+      "exerciseId": "letter",
+      "title": "Совместная демонстрация — перенос совещания",
+      "promptIds": [
+        "d1-letter"
+      ],
+      "hidden": false
+    },
+    {
+      "exerciseId": "refine",
+      "title": "Практика 1. Новый порядок совещания",
+      "promptIds": [
+        "d1-refine"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "workday",
+      "title": "Практика 2. Свой рабочий день",
+      "promptIds": [
+        "d1-workday"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "audiences",
+      "title": "Практика 3. Объясни так, чтобы меня поняли",
+      "promptIds": [
+        "d1-audiences"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "trip",
+      "title": "Практика 4. Преврати хаос в понятный план",
+      "promptIds": [
+        "d1-trip"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "d1-critique",
+      "title": "Практика 5*. Найди дыру в собственном решении",
+      "promptIds": [
+        "d1-critique-1",
+        "d1-critique-2",
+        "d1-critique-3"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "d1-interview",
+      "title": "Практика 6*. Разберись, прежде чем советовать",
+      "promptIds": [
+        "d1-interview-1",
+        "d1-interview-2"
+      ],
+      "hidden": true
+    },
+    {
+      "exerciseId": "homework",
+      "title": "Домашняя работа. Пять запросов — один результат",
+      "promptIds": [
+        "d1-homework",
+        "d1-homework-2",
+        "d1-homework-3",
+        "d1-homework-4",
+        "d1-homework-5"
+      ],
+      "hidden": false
+    }
+  ],
+  "promptTexts": {
+    "d1-letter": "cdbd265ff17a5e9d9cafec8994a0db1d9087d36af07e9fc1d7bd30c12939165f",
+    "d1-refine": "48d03fa2789b30c8b86190d68af24aec8f0f243738f69b4a8c24f181cf7a4f83",
+    "d1-workday": "db2d76a2f1f4f03f38235c18ff1ebafca7e6170721547c92850367a39a66a981",
+    "d1-audiences": "0d951f52841d787d5d9f57ad67b8adec3ceccb71afb74b40f0b5e0e85013db77",
+    "d1-trip": "0f081faab5dac188e57421dfcec461d671c9e7a21e077f0e5f1a2224db375950",
+    "d1-critique-1": "e26f6d94e51e2d0140178c5c891c6dc4eb1cc60e6e6ff6161c61fc8868fb04da",
+    "d1-critique-2": "11dda0ee86731f3d43f3b3d309d913e995eb2b3d054f9e4466a69200eabfdd91",
+    "d1-critique-3": "c552c4a92969e26a81ddd8e579f87cb1f8a34a4420d565aa0a7affa0f5762f79",
+    "d1-interview-1": "f06e2aa3d192000e6533bd58e0faede2beb98fdb23e4085f8363f2f3c72a4188",
+    "d1-interview-2": "9f9b70ff5f169714ec72218106e041213e566b692c9c4e854ec2188dbbde54bb",
+    "d1-homework": "fae617f343a142a0595424dda123b3f65308867a79b39956aab08ce420a6e841",
+    "d1-homework-2": "c16f333564f6daac441b0a717bbfacff3420c1c99fb5d7c5c3aab98e0bd6f833",
+    "d1-homework-3": "05d679075e63736c16a820255f143c44d24fc4df407d0d6474d2fefca237fecd",
+    "d1-homework-4": "e6a046244acd15a17f77208fd23ed3d0105333b093c6798cc6003215df059986",
+    "d1-homework-5": "f28cf6d07ab0e08af64b72c77f0d0393338cf5af05987daf5cb74f9c1f0403da"
+  },
   "sourceHashes": {
-    "src/content/slides.ts": "17d6145a9227b5344c78eed98bc136168aa0cc8495017ceae32c3a0f193f8548",
-    "src/content/rkfop.ts": "3155e38513f6076ee518a867fb7cf56e3f3276b1246afb7c5d2eb561ac2c5bff",
-    "src/content/prompts.ts": "990d0bb2c8ba13f44f1969104ee4c19d6710240d20bad5af4c7393dd74fe6e67",
-    "src/content/day1.ts": "73167ac9dbf17784c9958fef06cc16db7de9ff9dcff44c392d805a4128246775",
-    "src/slides/day-1/ShowSlides.tsx": "ef106b12a421cc4d23b6f009867156df87ee9e0ec2f58af90be483305f7dad6c",
-    "src/slides/day-1/LessonSlides.tsx": "af0063a856cbc9b2adccdcd88b51cd79e71a9278e4dfa49332eb03f7032b9955",
-    "src/slides/day-1/FinalPractices.tsx": "d092d98dee7adf1b8f82dd67f3fa237be9ead9843ef72b6ba9e5e2ee111452df",
-    "src/slides/day-1/ModelCatalogSlide.tsx": "7d05f840d35ee09d0858fbd462bb45e0754e73c678907c75a567c20cb468f5f8",
-    "src/content/modelCatalog.ts": "9c5c192240b5f8002f82edf76e22c47d914446bcd93cbe61121e16e3fc6ce7e1",
-    "src/content/instructor.ts": "b53f4ca42a6f6d4840c261359e257e9fe6982c3842120f783336d96508710b7d",
-    "src/components/presentation/SlideCanvas.tsx": "a8a8fd987b3266541cae1989d38cbb87cb5c43073224fe2673cefac881978c8a"
-  },
-  "copiedFiles": {
-    "rkfop.md": "53b7bb3f743e153da3f4060ef1242a7bb7073a125135204b07209be231cb5870",
-    "interfejs.md": "1de334cb10aae560a5be4b039195a8b354cdddb649825e4d7a732d84a58cc78c"
-  },
-  "editorialDecisions": [
-    "По прямому указанию пользователя «СеверПром» в первом дне отсутствует. Во второй ситуации опроса название заменено на «Вымышленный учебный документ» без изменения правила.",
-    "Исходники показа обновлены во время сопоставления: актуальный маршрут содержит 27 экранов, блоки document/results/field/path/mcp из него исключены.",
-    "Старые ссылки #task-facts и #task-document переводят к практике с собственным рабочим днём; комплект company остаётся только в подготовке."
-  ]
+    "src/content/slides.ts": "e945f0fa172b376f91d9fbd62cf496040041461988fb8bf8f166302170812fe8",
+    "public/screens/workai-start-search.png": "db42db4bdd837b0f87a6897c6729191f61bf8373c8b8a5c192b4f1df6758cbbe"
+  }
 }
