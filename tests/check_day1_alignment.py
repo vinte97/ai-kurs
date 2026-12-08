@@ -22,6 +22,7 @@ for pid, digest in a['promptTexts'].items():
 assert all(c['exercises'][key]['exampleHidden'] for key in ['refine', 'workday', 'audiences', 'trip', 'd1-critique', 'd1-interview'])
 assert [case[1] for case in d['safetyCases']] == ['allow', 'allow', 'ask', 'ask', 'deny', 'deny']
 assert len(c['exercises']['reflection']['fieldNames']) == 4
+for key in d['exerciseIds']: assert (ROOT / 'qr' / ('task-' + key + '.svg')).is_file(), key
 assert [t['title'] for t in c['exercises']['d1-critique']['tabs']] == ['Ситуация', 'Первая версия', 'Критическая проверка', 'Вторая версия']
 assert len(c['exercises']['d1-interview']['tabs']) == 4
 assert all(c['exercises'][key]['optional'] for key in ['d1-critique', 'd1-interview'])
