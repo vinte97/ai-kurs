@@ -66,75 +66,98 @@
 :root,
 html[data-theme="light"] {
   --color-navy: #1d1d1f;
-  --color-deep: #f5f5f7;
+  --color-deep: #edf3fa;
   --color-blue: #0066cc;
   --color-blue-hover: #0057b8;
   --color-brand: #2878ff;
   --color-cyan: #64d2ff;
-  --color-paper: #f5f5f7;
-  --color-surface: #ffffff;
-  --color-surface-2: #f0f2f5;
+  --color-paper: #edf3fa;
+  --color-surface: #f9fbfe;
+  --color-surface-2: #eaf1f9;
   --color-white: #ffffff;
   --color-on-accent: #ffffff;
-  --color-ink: #1d1d1f;
-  --color-muted: #5b616d;
-  --color-line: #d8dbe2;
+  --color-ink: #182b44;
+  --color-muted: #63718a;
+  --color-line: #cbd9e8;
   --color-ok: #1b7f3a;
-  --color-fill: #e6e8ee;
-  --color-fill-hover: #d8dbe3;
+  --color-fill: #eaf1f9;
+  --color-fill-hover: #dce6f2;
+  --color-glass: rgba(238, 247, 255, 0.77);
+  --color-glass-strong: rgba(249, 251, 254, 0.88);
+  --color-help: #eef6ff;
+  --wall: url("../images/wall-light.svg");
   --space-1: 0.5rem;
   --space-2: 0.75rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
-  --radius: 16px;
+  --radius: 17px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
   --sidebar: 272px;
   --content: 1160px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
-  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow: 0 2px 6px rgba(25, 57, 87, 0.04), 0 8px 24px rgba(37, 74, 121, 0.08);
+  --shadow-float: 0 6px 24px rgba(37, 74, 121, 0.14);
+  --blur: blur(16px) saturate(1.13);
+  --blur-strong: blur(18px) saturate(1.4);
   --font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
   --focus: #0066cc;
   --motion: 180ms;
+  color-scheme: light;
 }
 
 html[data-theme="dark"] {
-  --color-navy: #f5f5f7;
-  --color-deep: #101114;
+  --color-navy: #e9f0fc;
+  --color-deep: #101923;
   --color-blue: #69a7ff;
   --color-blue-hover: #8ebbff;
   --color-brand: #69a7ff;
-  --color-paper: #101114;
-  --color-surface: #1c1d22;
-  --color-surface-2: #292b32;
-  --color-ink: #f5f5f7;
-  --color-muted: #bec3cd;
-  --color-line: #41434a;
-  --color-ok: #7ddea0;
-  --color-fill: #292b32;
-  --color-fill-hover: #353842;
-  --color-on-accent: #101114;
+  --color-paper: #101923;
+  --color-surface: #172435;
+  --color-surface-2: #21334a;
+  --color-ink: #e9f0fc;
+  --color-muted: #a1b1c7;
+  --color-line: #34465b;
+  --color-ok: #86dcb6;
+  --color-fill: #21334a;
+  --color-fill-hover: #2a3f59;
+  --color-on-accent: #101923;
+  --color-glass: rgba(11, 33, 56, 0.79);
+  --color-glass-strong: rgba(23, 36, 53, 0.9);
+  --color-help: #1a2d44;
+  --wall: url("../images/wall-dark.svg");
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-float: 0 6px 24px rgba(0, 0, 0, 0.35);
   --focus: #69a7ff;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-theme="system"] {
-    --color-navy: #f5f5f7;
-    --color-deep: #101114;
+    --color-navy: #e9f0fc;
+    --color-deep: #101923;
     --color-blue: #69a7ff;
     --color-blue-hover: #8ebbff;
     --color-brand: #69a7ff;
-    --color-paper: #101114;
-    --color-surface: #1c1d22;
-    --color-surface-2: #292b32;
-    --color-ink: #f5f5f7;
-    --color-muted: #bec3cd;
-    --color-line: #41434a;
-    --color-ok: #7ddea0;
-    --color-fill: #292b32;
-    --color-fill-hover: #353842;
-    --color-on-accent: #101114;
+    --color-paper: #101923;
+    --color-surface: #172435;
+    --color-surface-2: #21334a;
+    --color-ink: #e9f0fc;
+    --color-muted: #a1b1c7;
+    --color-line: #34465b;
+    --color-ok: #86dcb6;
+    --color-fill: #21334a;
+    --color-fill-hover: #2a3f59;
+    --color-on-accent: #101923;
+    --color-glass: rgba(11, 33, 56, 0.79);
+    --color-glass-strong: rgba(23, 36, 53, 0.9);
+    --color-help: #1a2d44;
+    --wall: url("../images/wall-dark.svg");
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.22);
+    --shadow-float: 0 6px 24px rgba(0, 0, 0, 0.35);
     --focus: #69a7ff;
+    color-scheme: dark;
   }
 }
 
@@ -143,6 +166,9 @@ html[data-contrast="high"] {
   --color-navy: #000000;
   --color-muted: #1d1d1f;
   --color-line: #1d1d1f;
+  --color-glass: #ffffff;
+  --color-glass-strong: #ffffff;
+  --wall: none;
 }
 
 html[data-theme="dark"][data-contrast="high"] {
@@ -152,4 +178,7 @@ html[data-theme="dark"][data-contrast="high"] {
   --color-line: #f5f5f7;
   --color-paper: #000000;
   --color-surface: #000000;
+  --color-glass: #000000;
+  --color-glass-strong: #000000;
+  --wall: none;
 }

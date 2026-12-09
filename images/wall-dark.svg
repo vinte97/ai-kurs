@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101923"/>
+      <stop offset="50%" stop-color="#121a26"/>
+      <stop offset="100%" stop-color="#0e1620"/>
+    </linearGradient>
+    <radialGradient id="a" cx="20%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#2a4d7a" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#2a4d7a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="85%" cy="28%" r="40%">
+      <stop offset="0%" stop-color="#1f5a66" stop-opacity=".4"/>
+      <stop offset="100%" stop-color="#1f5a66" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c" cx="62%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#243a5c" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#243a5c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="d" cx="8%" cy="78%" r="32%">
+      <stop offset="0%" stop-color="#1a3558" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#1a3558" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#a)"/>
+  <rect width="1600" height="1000" fill="url(#b)"/>
+  <rect width="1600" height="1000" fill="url(#c)"/>
+  <rect width="1600" height="1000" fill="url(#d)"/>
+</svg>

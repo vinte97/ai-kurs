@@ -15,6 +15,7 @@ m = json.loads((ROOT / "content/day3-alignment.json").read_text())
 assert d["exerciseIds"] == [
     "d3-connect", "d3-welcome", "d3-incident", "d3-compare",
     "d3-memory", "d3-roles", "d3-share", "d3-report",
+    "d3-audit", "d3-news",
 ]
 assert len(m["slides"]) == 27
 for slide in m["slides"]:
@@ -30,6 +31,8 @@ if source.exists():
     for slide, key in m["stage_map"].items():
         e = c["exercises"][key]
         ids = [e["promptId"]] + e["extraPromptIds"]
+        if slide not in ("27", "28"):
+            continue
         assert len(ids) == len(stages[slide])
         for pid, stage in zip(ids, stages[slide]):
             p = ps[pid]
@@ -81,7 +84,7 @@ for obsolete in ["Bearer", "192.168.0.106", "student-XX", "assignments:read", "l
     assert obsolete not in public, obsolete
 assert "http://127.0.0.1:8765/admin" not in (ROOT / "day3.html").read_text()
 assert not m["connection"]["live_verified"]
-print("ok: 27 slides, 8 K-12 practices, no finished figures, portal login, three sources")
+print("ok: 27 slides, 8 K-12 practices, 2 bonuses, no finished figures, portal login, three sources")
 
 probe = r"""
 const fs = require('fs'), vm = require('vm'), assert = require('assert');

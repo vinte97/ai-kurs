@@ -1,6 +1,6 @@
 {
   "source": "presentation-review-3/source/src/content/day3.ts",
-  "sha256": "84c3045c746995c56887a58c3e09e96a79d2ef5ef50ee1d186b5e9f90574e856",
+  "sha256": "5001df14f8d62ffbcfd51c8afea6d73bb4162d3c66ee319a64ab8a300faf55a5",
   "slides": [
     {
       "id": "cover",
@@ -13,9 +13,9 @@
       "site": "day3.html#overview"
     },
     {
-      "id": "lesson3_2",
-      "title": "Вчера мы работали с файлами",
-      "site": "day3.html#learn-sources"
+      "id": "close",
+      "title": "Спасибо за работу!",
+      "site": "day3.html#check"
     },
     {
       "id": "lesson3_3",
@@ -129,13 +129,13 @@
     },
     {
       "id": "lesson3_27",
-      "title": "Бонус 1. Где потерялось перемещение?",
-      "site": "day3.html#extra"
+      "title": "Бонус 1. Аудит перед сделкой",
+      "site": "day3.html#task-d3-audit"
     },
     {
       "id": "lesson3_28",
-      "title": "Бонус 2. Ошибка или нет записи?",
-      "site": "day3.html#extra"
+      "title": "Бонус 2. Какие новости приходят",
+      "site": "day3.html#task-d3-news"
     }
   ],
   "stage_map": {
@@ -144,7 +144,9 @@
     "21": "d3-compare",
     "23": "d3-memory",
     "24": "d3-roles",
-    "22": "d3-share"
+    "22": "d3-share",
+    "27": "d3-audit",
+    "28": "d3-news"
   },
   "connection": {
     "name": "severprom",
