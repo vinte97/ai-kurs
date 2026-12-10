@@ -428,6 +428,9 @@ section { margin-top: 1.75rem; }
     backdrop-filter: var(--blur-strong);
     -webkit-backdrop-filter: var(--blur-strong);
     box-shadow: none;
+    padding-top: max(0.55rem, env(safe-area-inset-top, 0px));
+    padding-left: max(0.9rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.9rem, env(safe-area-inset-right, 0px));
   }
   .nav-close {
     min-height: 44px;
@@ -460,9 +463,10 @@ section { margin-top: 1.75rem; }
     margin-right: 0;
     width: 100%;
     max-width: none;
-    padding: 1rem 1.15rem 7rem;
+    padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) calc(2.5rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
   }
   .player-bar { left: 0.75rem; right: 0.75rem; max-width: none; }
+  html { scroll-padding-top: 4.5rem; }
 }
 
 @media (min-width: 720px) {
@@ -470,16 +474,8 @@ section { margin-top: 1.75rem; }
 }
 
 @media (max-width: 700px) {
-  .menu-button { padding: 0.55rem 0.9rem; }
-  main { width: 100%; padding: 0.85rem 0.9rem 2rem; max-width: none; }
-  h1 { font-size: 1.55rem; }
-  .card, .exercise, .prompt-card, .file-card, .day-card { padding: 0.9rem 1rem; }
+  .menu-button { padding-bottom: 0.55rem; }
   section { margin-top: 1.25rem; }
-  .btn, button.btn, a.btn { width: 100%; margin-right: 0; }
-  .reading .btn, .wizard-tools .btn, .filters .btn, .crumb a, .lesson-switch .btn, .player-settings > .btn { width: auto; }
-  .player-bar { flex-direction: column; align-items: stretch; }
-  .player-bar .btn { width: 100%; }
-  .player-bar .btn:not(.secondary) { order: -1; margin-left: 0; }
 }
 
 .theme-switch { display: flex; gap: 0.25rem; margin: 0 0.35rem 0.7rem; }
@@ -979,13 +975,8 @@ main { padding-bottom: 3rem; }
 #lesson-app .task-time { font-size: 0.8rem; }
 @media (max-width: 700px) {
   #lesson-app .builder { grid-template-columns: 1fr; }
-  .btn, button.btn, a.btn { width: auto; }
-  .player-bar .btn { width: auto; }
-  .player-bar { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .player-bar .btn:not(.secondary) { order: 0; }
   #lesson-app .task-navigation { gap: 0.35rem; }
   .task-tab { padding: 0.4rem 0.65rem; }
-  #wizard > .os-choice { display: inline-flex; width: auto; }
 }
 #lesson-app .quiz-question { padding: 1.2rem 0; border-bottom: 1px solid var(--color-line); }
 #lesson-app .quiz-question h2 { font-size: 1.1rem; }
@@ -1049,3 +1040,190 @@ main { padding-bottom: 3rem; }
 .day-image.logo img { max-height:5rem; object-fit:contain; }
 .day-image figcaption { font-size:.9rem; color:var(--color-muted); }
 [data-page="1"] .prompt-structure dt { margin-block-start:.8rem; }
+
+#lesson-app {
+  container: lesson / inline-size;
+}
+
+@container lesson (max-width: 40rem) {
+  #lesson-app .facts { grid-template-columns: 1fr; }
+  #lesson-app .builder { grid-template-columns: 1fr; }
+  #lesson-app .home-grid { grid-template-columns: 1fr; }
+  #lesson-app .file-actions .btn,
+  #lesson-app .choice-list .btn { width: 100%; }
+}
+
+/* Mobile content shell: material adapts, not only the side menu. */
+@media (max-width: 700px) {
+  html { font-size: 16px; }
+  body { overflow-wrap: break-word; }
+
+  main {
+    width: 100%;
+    max-width: none;
+    padding:
+      0.75rem
+      max(0.75rem, env(safe-area-inset-right, 0px))
+      calc(2rem + env(safe-area-inset-bottom, 0px))
+      max(0.75rem, env(safe-area-inset-left, 0px));
+  }
+
+  h1, .hero-title { font-size: clamp(1.35rem, 6vw, 1.7rem); text-wrap: balance; }
+  h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  .lead { font-size: 1rem; max-width: none; }
+  .hero-title .version { min-width: 2.2rem; min-height: 2.2rem; font-size: 0.85rem; }
+
+  .card, .exercise, .prompt-card, .file-card, .day-card,
+  #lesson-app .lesson-screen,
+  #wizard .card {
+    padding: 0.95rem 0.9rem;
+    border-radius: 16px;
+  }
+
+  .day-map { grid-template-columns: 1fr; }
+
+  .btn, button.btn, a.btn {
+    width: 100%;
+    margin-right: 0;
+    justify-content: center;
+  }
+  .reading .btn,
+  .wizard-tools .btn,
+  .filters .btn,
+  .crumb a,
+  .lesson-switch .btn,
+  .player-settings > .btn,
+  .task-tab,
+  #lesson-app .lesson-switch .btn,
+  #lesson-app .reading .btn,
+  #lesson-app .btn.quiet {
+    width: auto;
+  }
+
+  #lesson-app .task-navigation,
+  #wizard .preparation-navigation,
+  .exercise-tablist {
+    position: sticky;
+    top: 3.1rem;
+    z-index: 1;
+    margin: 0 0 1rem;
+    border-radius: 16px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .task-tab,
+  .exercise-tablist [role="tab"] { scroll-snap-align: start; }
+
+  #lesson-app .lesson-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+  #lesson-app .lesson-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #lesson-app .lesson-switch .btn { width: 100%; }
+  #lesson-app .reading { width: 100%; justify-content: space-between; }
+
+  #lesson-app .progress-line {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+  #lesson-app .facts { grid-template-columns: 1fr; }
+  #lesson-app .builder { grid-template-columns: 1fr; }
+  #lesson-app .builder > .btn { width: 100%; justify-self: stretch; }
+
+  #lesson-app .prompt-sheet,
+  #lesson-app .confirm-box,
+  #lesson-app .help-box,
+  #lesson-app .file-card {
+    padding: 0.85rem 0.8rem;
+  }
+  #lesson-app .prompt-sheet pre,
+  #lesson-app .file-preview,
+  .prompt-text {
+    font-size: 0.9rem;
+    padding: 0.75rem 0.8rem;
+    overflow-x: auto;
+  }
+  #lesson-app .file-actions { gap: 0.55rem; }
+  #lesson-app .file-actions .btn { width: 100%; }
+
+  #lesson-app .player-bar,
+  #wizard .player-bar,
+  .player-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+  #lesson-app .player-bar .btn,
+  #wizard .player-bar .btn,
+  .player-bar .btn {
+    width: 100%;
+    margin: 0;
+  }
+  #wizard .step-navigation,
+  #wizard .step-assistance {
+    width: 100%;
+    margin-left: 0;
+    justify-content: stretch;
+  }
+  #wizard .step-navigation .btn,
+  #wizard .step-assistance .btn { flex: 1 1 auto; }
+
+  #lesson-app .choice-list .btn,
+  #lesson-app .quiz-question .choice-list {
+    flex-direction: column;
+  }
+  #lesson-app .quiz-question .choice-list .btn {
+    width: 100%;
+    max-width: none;
+  }
+
+  #lesson-app .task-index a {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    min-height: 52px;
+    padding: 0.35rem 0;
+  }
+  #lesson-app .task-time {
+    margin-left: 2.55rem;
+    width: 100%;
+  }
+
+  .reference-table {
+    margin-inline: -0.25rem;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reference-table table { font-size: 0.85rem; min-width: 28rem; }
+  .reference-table th,
+  .reference-table td { padding: 0.55rem 0.6rem; }
+
+  .day-image.portrait img { width: 100%; max-width: 14rem; }
+  .day-image.logo { display: block; max-width: 100%; margin: 0 0 0.75rem; }
+
+  pre, code { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 420px) {
+  #lesson-app .lesson-switch { grid-template-columns: 1fr; }
+  .task-tab { min-width: 2.5rem; padding: 0.4rem 0.55rem; font-size: 0.82rem; }
+  #lesson-app .kicker { font-size: 0.85rem; }
+}
+
+@media (pointer: coarse) {
+  .task-tab,
+  .btn,
+  button.btn,
+  a.btn,
+  .nav a,
+  .nav-code-open,
+  summary {
+    min-height: 44px;
+  }
+}
