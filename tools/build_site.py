@@ -306,12 +306,27 @@ def day_page(course, phase, day):
 </article>
 """ % (esc(item["title"]), esc(item["why"]), esc(item["type"]), size, esc(item["file"]), esc(item["file"])))
     ids = day["exerciseIds"]
+    brief = day.get("signalBrief")
     exercises = []
     for index, key in enumerate(ids):
-        if index + 1 < len(ids):
-            nxt = ("#task-" + ids[index + 1], "Следующее задание")
+        upcoming = ids[index + 1] if index + 1 < len(ids) else None
+        if brief and upcoming == brief.get("before"):
+            nxt = ("#" + brief["id"], "Типы сигналов")
+        elif upcoming:
+            nxt = ("#task-" + upcoming, "Следующее задание")
         else:
             nxt = ("#check", "Перейти к проверке")
+        if brief and key == brief.get("before"):
+            rows = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % esc(cell) for cell in row) for row in brief["rows"])
+            head = "".join("<th>%s</th>" % esc(cell) for cell in brief["headers"])
+            exercises.append("""
+<article class="exercise" id="%s">
+  <h3>%s</h3>
+  <p>%s</p>
+  <div class="reference-table"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>
+  <p><a class="btn" href="#task-%s">Следующее задание</a></p>
+</article>
+""" % (esc(brief["id"]), esc(brief["title"]), esc(brief["lead"]), head, rows, esc(brief["before"])))
         exercises.append(exercise_block(course, key, nxt))
     prompt_links = []
     for key in ids:
@@ -520,7 +535,12 @@ def write_workbook(course, number):
     if number == 3:
         workbook.append("Работы этого дня: Результаты/День_3. Пароль и Authorization храните в персональных настройках. Неотработанные MCP-вызовы и демонстрационные примеры отмечайте явно.")
         workbook.append("Три источника дня: файлы в папке, база знаний, операционные записи (ERP, склад и финансы). Один источник ещё не вывод. Личная заметка не становится общей сама.")
+    brief = day.get("signalBrief")
     for key in day["exerciseIds"]:
+        if brief and key == brief.get("before"):
+            table = ["| " + " | ".join(brief["headers"]) + " |", "| " + " | ".join("---" for _ in brief["headers"]) + " |"]
+            table.extend("| " + " | ".join(row) + " |" for row in brief["rows"])
+            workbook.extend(["## " + brief["title"], brief["lead"], "\n".join(table)])
         exercise = course["exercises"][key]
         workbook.extend(["## " + exercise["title"], exercise["goal"], "Вся практика: до %s минут, включая проверку." % exercise["minutes"], "### Входные материалы", "\n".join("- " + name for name in exercise["needs"])])
         texts.append("\n" + exercise["title"])

@@ -1,6 +1,6 @@
 {
   "source": "presentation-review-3/source/src/content/day3.ts",
-  "sha256": "5001df14f8d62ffbcfd51c8afea6d73bb4162d3c66ee319a64ab8a300faf55a5",
+  "sha256": "72f0f055cc1eceb267e27fa951e92057ef1a70ab3e18af956f65d45bba814e34",
   "slides": [
     {
       "id": "cover",
@@ -131,6 +131,11 @@
       "id": "lesson3_27",
       "title": "Бонус 1. Аудит перед сделкой",
       "site": "day3.html#task-d3-audit"
+    },
+    {
+      "id": "lesson3_12",
+      "title": "Бонус. Подготовка",
+      "site": "day3.html#signal-types"
     },
     {
       "id": "lesson3_28",
