@@ -127,6 +127,7 @@ try {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 %s
 <title>%s</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -594,6 +595,8 @@ def build(phase, out):
     for name in ("steps.js", "portal.js", "lesson.js"):
         if out.resolve() != ROOT.resolve():
             shutil.copy(ROOT / "js" / name, out / "js" / name)
+    if out.resolve() != ROOT.resolve():
+        shutil.copy(ROOT / "favicon.svg", out / "favicon.svg")
     files_out = out / "files"
     if files_out.exists() and files_out.resolve() != (ROOT / "content" / "files").resolve():
         shutil.rmtree(files_out)
