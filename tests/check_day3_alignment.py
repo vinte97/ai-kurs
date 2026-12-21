@@ -46,8 +46,9 @@ compare = ps["d3-compare-1"]["promptText"] + ps["d3-compare-2"]["promptText"]
 for tool in ["erp_*", "finance_*", "warehouse_*", "ops_get", "ops_related"]:
     assert tool in compare
 connect = ps["d3-connect-1"]["promptText"]
-for text in ["/portal", "/mcp", "lab_ping", "whoami", "Первым сообщением спроси"]:
+for text in ["/mcp", "lab_ping", "whoami", "Начни с первого вопроса.", "~/.workai/mcp.json", "Не переходи в /portal."]:
     assert text in connect
+assert "Зарегистрируйся в кабинете по пути /portal" not in connect
 assert not re.search(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", connect)
 assert "этой учётке" in ps["d3-memory-1"]["promptText"]
 roles = " ".join(ps[f"d3-roles-{n}"]["title"] for n in range(1, 7))
@@ -84,7 +85,7 @@ for obsolete in ["Bearer", "192.168.0.106", "student-XX", "assignments:read", "l
     assert obsolete not in public, obsolete
 assert "http://127.0.0.1:8765/admin" not in (ROOT / "day3.html").read_text()
 assert not m["connection"]["live_verified"]
-print("ok: 28 slides, 8 K-12 practices, 2 bonuses, no finished figures, portal login, three sources")
+print("ok: 28 slides, 8 K-12 practices, 2 bonuses, no finished figures, mcp connect, three sources")
 
 probe = r"""
 const fs = require('fs'), vm = require('vm'), assert = require('assert');

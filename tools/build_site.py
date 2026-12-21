@@ -137,7 +137,7 @@ try {
 <nav id="site-nav" class="nav" aria-label="Разделы">
   <button class="nav-close" type="button">Закрыть</button>
   %s
-  <p class="brand">ИИ для руководителей v2</p>
+  <p class="brand">ИИ для руководителей v2.1</p>
   <div class="theme-switch" role="group" aria-label="Тема оформления">
     <button type="button" data-theme-choice="light">Светлая</button>
     <button type="button" data-theme-choice="dark">Тёмная</button>
@@ -258,7 +258,7 @@ def exercise_block(course, exercise_id, next_step):
     )
 
 
-def reference_sections(day):
+def reference_sections(day, exercises):
     blocks = []
     for section in day.get("sections", []):
         body = "".join("<p>%s</p>" % esc(text) for text in section["paragraphs"])
@@ -275,7 +275,7 @@ def reference_sections(day):
         for example in section["examples"]:
             body += "<h3>%s</h3><pre class=\"prompt-text\">%s</pre>" % (esc(example["title"]), esc(example["text"]))
         body += "".join('<p><a href="%s">%s</a></p>' % (esc(item["url"]), esc(item["label"])) for item in section["links"])
-        body += "".join('<p><a href="#task-%s">К практике</a></p>' % esc(key) for key in section["tasks"])
+        body += "".join('<p><a href="#task-%s">%s</a></p>' % (esc(key), esc(exercises[key]["title"] if day["number"] == 4 else "К практике")) for key in section["tasks"])
         blocks.append('<section id="learn-%s"><h2>%s</h2>%s</section>' % (esc(section["id"]), esc(section["title"]), body))
     return "".join(blocks)
 
@@ -290,7 +290,7 @@ def day_page(course, phase, day):
 """ % (day["number"], esc(day["title"]))
         return shell(course, "День %d" % day["number"], "day%d.html" % day["number"], body, phase)
     outcomes = "".join("<li>%s</li>" % esc(item) for item in day["outcomes"])
-    theory = "".join("<p>%s</p>" % esc(item) for item in day["theory"]) + ('<div id="guide">' + reference_sections(day) + "</div>" if day.get("sections") else "")
+    theory = "".join("<p>%s</p>" % esc(item) for item in day["theory"]) + ('<div id="guide">' + reference_sections(day, course["exercises"]) + "</div>" if day.get("sections") else "")
     files = []
     for key in day["materials"]:
         item = course["materials"][key]
@@ -392,14 +392,14 @@ def home(course, phase):
             cards.append('<a class="day-card" data-day="%d" href="day%d.html"><h2>%s</h2>%s<p>Можно открыть</p></a>' % (number, number, esc(title), description))
         cards.append('<article class="day-card" data-day-soon="%d"><h2>%s</h2>%s<p>Обзор программы. Задания откроются в день занятия.</p></article>' % (number, esc(title), description))
     body = """
-<h1>ИИ для руководителей v2</h1>
+<h1>ИИ для руководителей v2.1</h1>
 <p class="lead">Практический курс: научитесь работать с ИИ, документами, данными и собственными помощниками.</p>
 <p>Все инструкции, файлы и задания находятся здесь. Начните с подготовки компьютера.</p>
 <p><a class="btn only-locked" href="prepare.html">Подготовить компьютер</a>
 <a class="btn only-open" id="continue-link" href="day1.html">Продолжить обучение</a></p>
 <div class="day-map">%s</div>
 """ % "".join(cards)
-    return shell(course, "ИИ для руководителей v2", "index.html", body, phase)
+    return shell(course, "ИИ для руководителей v2.1", "index.html", body, phase)
 
 
 def prepare(course, phase):

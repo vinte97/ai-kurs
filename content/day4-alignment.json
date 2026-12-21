@@ -1,34 +1,31 @@
 {
+  "release": "2.1",
+  "scenario": "Грант 5 млн ₽",
+  "source_path": "../presentation-review-4/source",
   "sources": {
-    "src/content/day4.ts": "02540fcd755c8eabe791b62986a39c16b8854278d29d58a888a63a0e79105916",
-    "src/content/plan.ts": "252e66f5d6a4dcbbe930102bd55a9b6b870b165fea5297f9ac3fa16ea789b73f",
-    "public/materials/Тетрадь-дня-4.md": "075f8bc5b70740d00489dadd2d46f3cde9c9441a250a9cdfac2eee0a5c96b804",
-    "public/materials/Промпты-дня-4.txt": "c82e3794a7102149793e76cbfbc58312688f361198b2b191e9b604f3772ac59c",
-    "public/materials/Поручение-Конструктор.txt": "7f4365424600551aadff305e234d174fe6aafea85aafbff12f0b409c69435bd7",
-    "public/materials/Учебный-кейс.txt": "b88d99c2ea09145a7862e6614eafa26e8b68d9dd6b854dfb5b859bcda40bb8e2",
-    "public/materials/Где-искать-скиллы.md": "96ddef3a7fe1cd8b3a31e205864fb820e5c541d7328e93c751c602c59acdcc62",
-    "public/materials/Шаблон-поставок.xlsx": "375e1302bf66bf9d64b369dbd11acb3789ed6332f6300841326debbc4b1386ea",
-    "public/materials/Поставки-для-практики.txt": "f8390ef8020dfa9cdec06bd378efe81f2d9715faf5b54249b953e074642a709c"
+    "src/content/day4.ts": "f333c379380b5b54c1cadaba8001f0d5b0668e7685b381eecece3c460b8e10dd",
+    "src/content/slides.ts": "8b9b92416e49ba2d1807495404c63cc40af1419f509fce8a915029c68e0018fb",
+    "src/content/plan.ts": "36a432bc9853d74e8a65ba0092115351b0b3ba1a7b7cb88b67c982589ce32311"
   },
   "practice_map": {
-    "lesson4_4": "d4-rules",
-    "lesson4_7": "d4-skill",
-    "lesson4_9": "d4-skill-install",
-    "lesson4_12": "d4-profiles",
-    "lesson4_13": "d4-tools",
-    "lesson4_16": "d4-factory",
-    "lesson4_18": "d4-orchestrator"
+    "lesson4_7": "d4-rules",
+    "lesson4_9": "d4-skill",
+    "lesson4_14": "d4-factory",
+    "lesson4_18": "d4-sessions",
+    "lesson4_16": "d4-subagents",
+    "lesson4_20": "d4-change",
+    "lesson4_22": "d4-final"
   },
-  "prompt_count": 17,
   "minutes": [
-    25,
-    12,
-    10,
-    15,
-    15,
+    35,
     30,
-    25
+    45,
+    25,
+    30,
+    30,
+    15
   ],
-  "source_path": "/Users/yt/Desktop/WORK/Course/presentation-review-4/source",
-  "release": "2026-12-07"
+  "prompt_count": 24,
+  "schedule_total": 255,
+  "schedule_note": "240 минут учебной работы + 15 минут перерыва; теория входит во время практик, 15 минут проверка и финал."
 }

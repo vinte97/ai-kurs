@@ -729,12 +729,13 @@ html.js.lesson-all #lesson-full { display: block; }
 #lesson-app .file-card h3 { margin-bottom: 0.35rem; }
 #lesson-app .file-actions { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.8rem; }
 #lesson-app .file-actions .btn { width: 100%; }
-#lesson-app .task-index { list-style: none; counter-reset: task; margin: 1.15rem 0 0; padding: 0; border-top: 1px solid var(--color-line); }
-#lesson-app .task-index li { counter-increment: task; border-bottom: 1px solid var(--color-line); }
+#lesson-app .task-index { list-style: none; margin: 1.15rem 0 0; padding: 0; border-top: 1px solid var(--color-line); }
+#lesson-app .task-index li { border-bottom: 1px solid var(--color-line); }
 #lesson-app .task-index a { display: flex; align-items: center; gap: 0.75rem; min-height: 52px; color: var(--color-ink); font-weight: 700; text-decoration: none; }
-#lesson-app .task-index a::before { content: counter(task); flex: none; width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 999px; background: var(--color-paper); color: var(--color-navy); font-size: 0.85rem; }
+#lesson-app .task-num { flex: none; min-width: 1.8rem; height: 1.8rem; padding: 0 0.35rem; display: grid; place-items: center; border-radius: 999px; background: var(--color-paper); color: var(--color-navy); font-size: 0.85rem; }
+#lesson-app .task-name { min-width: 0; }
 #lesson-app .task-index a:hover { color: var(--color-blue); }
-#lesson-app .task-time { margin-left: auto; color: var(--quiet); font-weight: 650; font-size: 0.92rem; }
+#lesson-app .task-time { margin-left: auto; flex: none; color: var(--quiet); font-weight: 650; font-size: 0.92rem; }
 #lesson-app .help-box { margin-top: 0.8rem; background: var(--color-help); }
 #lesson-app .reason.is-on { border-color: var(--color-blue); background: var(--color-help); }
 #lesson-app details { margin-top: 1rem; }
@@ -927,20 +928,24 @@ main { padding-bottom: 3rem; }
 }
 #lesson-app .task-navigation {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.45rem;
   margin: 0 0 1.3rem;
   padding: 0.45rem 0.55rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-pill);
+  border-radius: 16px;
   background: var(--color-glass);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   max-width: 100%;
+}
+#lesson-app .task-place {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 750;
+  line-height: 1.3;
 }
 .task-tab {
   flex: none;
@@ -957,9 +962,12 @@ main { padding-bottom: 3rem; }
   cursor: pointer;
   white-space: nowrap;
 }
-.task-tab[aria-current] { background: var(--color-blue); border-color: var(--color-blue); color: var(--color-on-accent); }
+.task-tab[aria-current] { background: var(--color-blue); border-color: var(--color-blue); color: var(--color-on-accent); font-weight: 800; }
 .task-tab:hover { background: var(--color-fill); outline: none; }
 .task-tab[aria-current]:hover { background: var(--color-blue-hover); }
+@media (forced-colors: active) {
+  .task-tab[aria-current] { border: 2px solid Highlight; text-decoration: underline; }
+}
 #lesson-app .exercise-page { max-width: min(58rem, 100%); min-width: 0; }
 #lesson-app .exercise-page h2 { margin-top: 1.7rem; }
 #lesson-app .exercise-page .lead { max-width: 48rem; font-size: 1.06rem; }
@@ -1112,6 +1120,10 @@ main { padding-bottom: 3rem; }
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
   }
+  #lesson-app .task-index,
+  #lesson-app h1 {
+    scroll-margin-top: 7.5rem;
+  }
   .task-tab,
   .exercise-tablist [role="tab"] { scroll-snap-align: start; }
 
@@ -1185,14 +1197,20 @@ main { padding-bottom: 3rem; }
   }
 
   #lesson-app .task-index a {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
+    flex-wrap: nowrap;
+    gap: 0.45rem 0.65rem;
     min-height: 52px;
     padding: 0.35rem 0;
   }
+  #lesson-app .task-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   #lesson-app .task-time {
-    margin-left: 2.55rem;
-    width: 100%;
+    margin-left: auto;
+    width: auto;
+    white-space: nowrap;
   }
 
   .reference-table {

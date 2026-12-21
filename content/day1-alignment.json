@@ -3,7 +3,7 @@
   "archive": "day1-presentation-updated (1).zip",
   "archiveBytes": 2472247,
   "archiveSha256": "04acd59156832f69bd8c86319387d33e336d3b59363e4efd511af954e1247050",
-  "source": "/tmp/day1-presentation-dec8/day1-final/source",
+  "source": "../presentation-review/source",
   "slides": [
     {
       "id": "cover",
@@ -66,12 +66,6 @@
       "url": "day1.html#learn-mask"
     },
     {
-      "id": "poll-intro",
-      "title": "Опрос: «Что можно доверить ИИ»",
-      "minutes": 0,
-      "url": "day1.html#learn-mask"
-    },
-    {
       "id": "sort",
       "title": "Опрос: что можно доверить ИИ",
       "minutes": 9,
@@ -82,6 +76,12 @@
       "title": "Наши инструменты",
       "minutes": 3,
       "url": "day1.html#learn-workspace"
+    },
+    {
+      "id": "workspace",
+      "title": "Подготовим рабочее место",
+      "url": "day1.html#learn-workspace",
+      "minutes": 0
     },
     {
       "id": "setup",
@@ -132,12 +132,6 @@
       "url": "day1.html#learn-rkfop"
     },
     {
-      "id": "practice-intro",
-      "title": "Практическая часть",
-      "minutes": 0,
-      "url": "day1.html#learn-rkfop"
-    },
-    {
       "id": "task",
       "title": "Практика 1",
       "minutes": 10,
@@ -164,19 +158,19 @@
     {
       "id": "practice5",
       "title": "Практика 5* · Найди дыру в собственном решении",
-      "minutes": 0,
+      "minutes": 15,
       "url": "day1.html#learn-advanced"
     },
     {
       "id": "practice6",
       "title": "Практика 6* · Разберись, прежде чем советовать",
-      "minutes": 0,
+      "minutes": 15,
       "url": "day1.html#learn-advanced"
     },
     {
       "id": "reflection",
       "title": "Что забираете с собой?",
-      "minutes": 5,
+      "minutes": 12,
       "url": "day1.html#learn-finish"
     },
     {
@@ -190,9 +184,27 @@
       "title": "Спасибо за внимание! Завтра — день 2",
       "minutes": 4,
       "url": "day1.html#learn-finish"
+    },
+    {
+      "id": "poll-intro",
+      "title": "Опрос: «Что можно доверить ИИ»",
+      "minutes": 0,
+      "url": "day1.html#learn-mask"
+    },
+    {
+      "id": "practice-intro",
+      "title": "Практическая часть",
+      "minutes": 0,
+      "url": "day1.html#learn-rkfop"
+    },
+    {
+      "id": "peers",
+      "title": "ИИ-помощники",
+      "minutes": 0,
+      "url": "day1.html#learn-tools"
     }
   ],
-  "mandatoryMinutes": 218,
+  "mandatoryMinutes": 255,
   "catalog": [
     {
       "exerciseId": "letter",
@@ -284,7 +296,7 @@
     "d1-homework-5": "f28cf6d07ab0e08af64b72c77f0d0393338cf5af05987daf5cb74f9c1f0403da"
   },
   "sourceHashes": {
-    "src/content/slides.ts": "e945f0fa172b376f91d9fbd62cf496040041461988fb8bf8f166302170812fe8",
+    "src/content/slides.ts": "3a31d969469340b2eb992f205a9465d222ea903d3010c325d2ddbe5b3811eb43",
     "public/screens/workai-start-search.png": "db42db4bdd837b0f87a6897c6729191f61bf8373c8b8a5c192b4f1df6758cbbe"
   }
 }

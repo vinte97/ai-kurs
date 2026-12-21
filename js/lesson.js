@@ -52,6 +52,10 @@
       current.contentVersion = 1;
       ["lab-ping", "lab-mail", "lab-read", "lab-note"].forEach(function (id) { markTask(id, false); });
     }
+    if (day.number === 4 && current.contentVersion !== 212) {
+      current.at = ""; current.step = 0; current.done = {}; current.marks = {}; current.summary = {}; current.finished = false; current.fields = {}; current.contentVersion = 212;
+      day.exerciseIds.forEach(function(id) { markTask(id, false); });
+    }
     current.fields = current.fields || {};
     current.summary = current.summary || {};
     current.downloaded = current.downloaded || {};
@@ -104,6 +108,27 @@
 
   function plainTitle(title) {
     return String(title || "").replace(/^Задание\s+\d+\.\s*/, "");
+  }
+
+  function taskLabel(id, index) {
+    var item = exercise(id);
+    if (item && item.navLabel) return item.navLabel;
+    if (day.number === 2) return id === "d2-company" ? "Старт" : String(index);
+    return String(index + 1);
+  }
+
+  function placeText(id) {
+    var index = day.exerciseIds.indexOf(id);
+    var label = taskLabel(id, index);
+    var head = /^\d+$/.test(label) ? "Практика " + label : label;
+    return head + " из " + day.exerciseIds.length + " · " + plainTitle(exercise(id).title) + (bucket.done[id] ? " ✓" : "");
+  }
+
+  function taskStatus(id) {
+    var minutes = exercise(id).minutes;
+    var status = bucket.done[id] ? "Выполнено" : "Не начато";
+    if (minutes) status += " · " + minutes + " мин";
+    return status;
   }
 
   function osName() {
@@ -392,7 +417,7 @@
     var index = resumeAt();
     var row = el("div", "player-bar");
     if (index >= 0 && (doneCount > 0 || bucket.at)) {
-      row.appendChild(button("btn", "Продолжить с задания " + (index + 1), function () {
+      row.appendChild(button("btn", "Продолжить: " + taskLabel(day.exerciseIds[index], index), function () {
         var id = day.exerciseIds[index];
         openExercise(id, bucket.at === id ? bucket.step : 0);
       }));
@@ -404,12 +429,13 @@
       row.appendChild(button("btn secondary", "Посмотреть задания с начала", function () { openExercise(day.exerciseIds[0], 0); }));
     }
     var tasks = el("ol", "task-index");
-    day.exerciseIds.forEach(function (id) {
+    day.exerciseIds.forEach(function (id, index) {
       var item = el("li");
       var link = el("a");
       link.href = "#task-" + id;
+      link.appendChild(el("span", "task-num", taskLabel(id, index)));
       link.appendChild(el("span", "task-name", plainTitle(exercise(id).title)));
-      link.appendChild(el("span", "task-time", bucket.done[id] ? "Выполнено" : (exercise(id).label || "Открыть")));
+      link.appendChild(el("span", "task-time", taskStatus(id)));
       item.appendChild(link);
       tasks.appendChild(item);
     });
@@ -545,19 +571,29 @@
   function taskNavigation() {
     var bar = el("nav", "task-navigation");
     bar.setAttribute("aria-label", "Навигация по заданиям");
+    if (bucket.place === "step" && bucket.at && day.exerciseIds.indexOf(bucket.at) >= 0) {
+      var index = day.exerciseIds.indexOf(bucket.at);
+      bar.appendChild(button("task-tab", "Назад", function () {
+        if (index) openExercise(day.exerciseIds[index - 1], 0);
+        else openHome();
+      }));
+      var place = el("p", "task-place", placeText(bucket.at));
+      place.setAttribute("aria-current", "step");
+      bar.appendChild(place);
+      bar.appendChild(button("task-tab", "К списку", openHome));
+      return bar;
+    }
     var home = button("task-tab", "Обзор дня", openHome);
     if (bucket.place === "home") home.setAttribute("aria-current", "page");
     bar.appendChild(home);
-    if (day.sections) bar.appendChild(button("task-tab", "Материал дня", function () { setHash("#guide"); applyEntry(false); save(); render(); }));
-    day.exerciseIds.forEach(function (id, index) {
-      var navLabel = exercise(id).navLabel || (day.number === 2 ? (id === "d2-company" ? "Старт" : String(index)) : String(index + 1));
-      var tab = button("task-tab", navLabel + (bucket.done[id] ? " ✓" : ""), function () { openExercise(id, 0); });
-      tab.setAttribute("aria-label", (day.number === 2 || day.number === 3) ? exercise(id).title : "Задание " + (index + 1) + ": " + plainTitle(exercise(id).title));
-      tab.title = plainTitle(exercise(id).title);
-      if (bucket.place === "step" && bucket.at === id) tab.setAttribute("aria-current", "step");
-      bar.appendChild(tab);
-    });
-    bar.appendChild(button("task-tab", "Итоги", openSummary));
+    if (day.sections) {
+      var guide = button("task-tab", "Материал дня", function () { setHash("#guide"); applyEntry(false); save(); render(); });
+      if (bucket.place === "guide") guide.setAttribute("aria-current", "page");
+      bar.appendChild(guide);
+    }
+    var summary = button("task-tab", "Итоги", openSummary);
+    if (bucket.place === "summary" || location.hash === "#check") summary.setAttribute("aria-current", "page");
+    bar.appendChild(summary);
     return bar;
   }
 
@@ -769,7 +805,7 @@
     var prompt = promptOf(id);
     var index = day.exerciseIds.indexOf(id);
     var screen = el("article", "lesson-screen exercise-page");
-    screen.appendChild(el("p", "kicker", "День " + day.number + " / " + (item.label || "Задание " + (index + 1))));
+    screen.appendChild(el("p", "kicker", "День " + day.number + " / " + taskLabel(id, index)));
     var heading = el("h1", "", plainTitle(item.title));
     heading.id = "step-heading";
     heading.tabIndex = -1;

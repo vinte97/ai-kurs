@@ -37,9 +37,10 @@ test('task is complete on one page and next is independent of clipboard', async 
   await expect(page).toHaveURL(/#task-refine$/);
   await page.reload();
   await expect(app.getByRole('heading', { level: 1 })).toHaveText('Практика 1. Новый порядок совещания');
-  await app.getByRole('button', { name: 'Задание 2: ' + course.exercises.letter.title, exact: true }).click();
+  await app.getByRole('button', { name: 'К списку', exact: true }).click();
+  await app.locator('.task-index a[href="#task-letter"]').click();
   await expect(page).toHaveURL(/#task-letter$/);
-  await expect(app.locator('.task-tab[aria-current="step"]')).toContainText('✓');
+  await expect(app.locator('.task-place[aria-current="step"]')).toContainText('✓');
 });
 
 test('copy failure leaves next available and explains manual copy', async ({ page }) => {

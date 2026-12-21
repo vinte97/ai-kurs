@@ -1,6 +1,6 @@
 {
   "source": "presentation-review-3/source/src/content/day3.ts",
-  "sha256": "72f0f055cc1eceb267e27fa951e92057ef1a70ab3e18af956f65d45bba814e34",
+  "sha256": "f8360d0a8da9218f09c06598b191d3e78189fb37f5c815e79a1e1677d178bd13",
   "slides": [
     {
       "id": "cover",
@@ -156,15 +156,15 @@
   "connection": {
     "name": "severprom",
     "transport": "Streamable HTTP",
-    "portal": "http://<адрес преподавателя>:8765/portal",
+    "config": "~/.workai/mcp.json",
     "url": "http://<адрес преподавателя>:8765/mcp",
     "health": "http://<адрес преподавателя>:8765/healthz",
-    "authorization": "та же учётка, что и /portal",
+    "authorization": "HTTP Basic, учётка создаётся при первом подключении",
     "live_verified": false
   },
   "editorial": [
     "День 3 — остановка линии К-12. Визит партнёра остаётся днём 2.",
-    "Регистрация в /portal, тот же логин для /mcp. IP в материалах участника нет.",
+    "Подключение severprom через ~/.workai/mcp.json. Отдельная регистрация на сайте не нужна. IP в материалах участника нет.",
     "Сверка: kb_search, kb_get и семейства erp_*, finance_*, warehouse_*. ops_get и ops_related остаются допустимыми."
   ]
 }
