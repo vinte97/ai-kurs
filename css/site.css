@@ -947,6 +947,23 @@ main { padding-bottom: 3rem; }
   font-weight: 750;
   line-height: 1.3;
 }
+#lesson-app .task-place-row,
+#lesson-app .task-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+}
+#lesson-app .task-place-row { flex-wrap: wrap; }
+#lesson-app .task-switch {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.15rem;
+  scrollbar-width: thin;
+}
+#lesson-app .task-switch .task-tab:focus-visible { outline-offset: -2px; }
 .task-tab {
   flex: none;
   min-width: 44px;
@@ -1122,7 +1139,7 @@ main { padding-bottom: 3rem; }
   }
   #lesson-app .task-index,
   #lesson-app h1 {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 11.5rem;
   }
   .task-tab,
   .exercise-tablist [role="tab"] { scroll-snap-align: start; }
@@ -1231,6 +1248,7 @@ main { padding-bottom: 3rem; }
 @media (max-width: 420px) {
   #lesson-app .lesson-switch { grid-template-columns: 1fr; }
   .task-tab { min-width: 2.5rem; padding: 0.4rem 0.55rem; font-size: 0.82rem; }
+  #lesson-app .task-tab { min-width: 44px; min-height: 44px; }
   #lesson-app .kicker { font-size: 0.85rem; }
 }
 

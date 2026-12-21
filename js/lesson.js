@@ -286,7 +286,7 @@
     }
     var pre = el("pre", "prompt-text");
     pre.textContent = text;
-    if (day.number === 4 && text.length > 700) {
+    if (text.length > 700) {
       var preview = el("details", "prompt-preview");
       preview.appendChild(el("summary", "", "Показать полный текст запроса"));
       preview.appendChild(pre);
@@ -573,14 +573,32 @@
     bar.setAttribute("aria-label", "Навигация по заданиям");
     if (bucket.place === "step" && bucket.at && day.exerciseIds.indexOf(bucket.at) >= 0) {
       var index = day.exerciseIds.indexOf(bucket.at);
-      bar.appendChild(button("task-tab", "Назад", function () {
+      var placeRow = el("div", "task-place-row");
+      placeRow.appendChild(button("task-tab", "Назад", function () {
         if (index) openExercise(day.exerciseIds[index - 1], 0);
         else openHome();
       }));
       var place = el("p", "task-place", placeText(bucket.at));
       place.setAttribute("aria-current", "step");
-      bar.appendChild(place);
-      bar.appendChild(button("task-tab", "К списку", openHome));
+      placeRow.appendChild(place);
+      placeRow.appendChild(button("task-tab", "К списку", openHome));
+      if (day.sections) placeRow.appendChild(button("task-tab", "Материал дня", function () { setHash("#guide"); applyEntry(false); save(); render(); }));
+      placeRow.appendChild(button("task-tab", "Итоги", openSummary));
+      bar.appendChild(placeRow);
+      var jumps = el("div", "task-switch");
+      jumps.setAttribute("aria-label", "Задания");
+      day.exerciseIds.forEach(function (id, jumpIndex) {
+        var label = taskLabel(id, jumpIndex);
+        var tab = button("task-tab", label + (bucket.done[id] ? " ✓" : ""), function () { openExercise(id, 0); });
+        tab.setAttribute("aria-label", plainTitle(exercise(id).title));
+        tab.title = plainTitle(exercise(id).title);
+        if (bucket.at === id) {
+          tab.setAttribute("aria-current", "step");
+          tab.classList.add("is-current");
+        }
+        jumps.appendChild(tab);
+      });
+      bar.appendChild(jumps);
       return bar;
     }
     var home = button("task-tab", "Обзор дня", openHome);
@@ -947,6 +965,8 @@
       var anchor = app.querySelector(location.hash);
       if (anchor) anchor.scrollIntoView({ block: "start" });
     }
+    var currentJump = app.querySelector(".task-switch .is-current");
+    if (currentJump) currentJump.scrollIntoView({ inline: "nearest", block: "nearest" });
   }
 
   applyEntry(true);
