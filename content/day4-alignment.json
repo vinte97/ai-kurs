@@ -3,9 +3,9 @@
   "scenario": "Грант 5 млн ₽",
   "source_path": "../presentation-review-4/source",
   "sources": {
-    "src/content/day4.ts": "f333c379380b5b54c1cadaba8001f0d5b0668e7685b381eecece3c460b8e10dd",
-    "src/content/slides.ts": "8b9b92416e49ba2d1807495404c63cc40af1419f509fce8a915029c68e0018fb",
-    "src/content/plan.ts": "36a432bc9853d74e8a65ba0092115351b0b3ba1a7b7cb88b67c982589ce32311"
+    "src/content/day4.ts": "c1c0f4cab03a90a14a9088b48b880d03c473d9370a54de1e950cfc395e4db5cb",
+    "src/content/slides.ts": "4592df53706fd4f575b6a21f587a284b7accf752a71175044b437b668db2957b",
+    "src/content/plan.ts": "c2eaba0c181b049d27669fb900c6d13ded1104b9986be018190829dd97bb6b51"
   },
   "practice_map": {
     "lesson4_7": "d4-rules",

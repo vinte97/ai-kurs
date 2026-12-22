@@ -296,7 +296,7 @@
     "d1-homework-5": "f28cf6d07ab0e08af64b72c77f0d0393338cf5af05987daf5cb74f9c1f0403da"
   },
   "sourceHashes": {
-    "src/content/slides.ts": "3a31d969469340b2eb992f205a9465d222ea903d3010c325d2ddbe5b3811eb43",
+    "src/content/slides.ts": "ff15582f9b8c0ae4305b8a37c140061781950e16cab204f54e1872a11aa7da3b",
     "public/screens/workai-start-search.png": "db42db4bdd837b0f87a6897c6729191f61bf8373c8b8a5c192b4f1df6758cbbe"
   }
 }
